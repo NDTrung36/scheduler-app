@@ -2,41 +2,41 @@ package com.scheduler.config;
 
 import java.io.File;
 
-/**
- * Lớp cấu hình cho tác vụ dọn dẹp file log.
- * <p>
- * Quản lý các tham số cấu hình bao gồm:
- * <ul>
- *     <li>Đường dẫn thư mục chứa file log</li>
- *     <li>Số ngày lưu trữ tối đa</li>
- *     <li>Khung giờ chạy tác vụ hàng ngày</li>
- *     <li>Phần mở rộng của file log cần quét</li>
- * </ul>
- * </p>
- *
- * @author scheduler-app
- * @version 1.0
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class CleanupConfig {
 
-    // ========================= Giá trị mặc định =========================
 
-    /** Đường dẫn mặc định đến thư mục chứa file log */
+
+
     public static final String DEFAULT_LOG_DIRECTORY = "." + File.separator + "logs";
 
-    /** Số ngày lưu trữ mặc định (7 ngày) */
+
     public static final int DEFAULT_RETENTION_DAYS = 7;
 
-    /** Giờ thực thi mặc định (2 giờ sáng, dạng 24h: 0-23) */
+
     public static final int DEFAULT_EXECUTION_HOUR = 2;
 
-    /** Phút thực thi mặc định */
+
     public static final int DEFAULT_EXECUTION_MINUTE = 0;
 
-    /** Phần mở rộng file log mặc định */
+
     public static final String DEFAULT_LOG_EXTENSION = ".log";
 
-    // ========================= Thuộc tính Instance =========================
+
 
     private final String logDirectory;
     private final int retentionDays;
@@ -44,40 +44,40 @@ public class CleanupConfig {
     private final int executionMinute;
     private final String logExtension;
 
-    // ========================= Constructors =========================
 
-    /**
-     * Khởi tạo cấu hình với các giá trị mặc định.
-     */
+
+
+
+
     public CleanupConfig() {
         this(DEFAULT_LOG_DIRECTORY, DEFAULT_RETENTION_DAYS, DEFAULT_EXECUTION_HOUR,
                 DEFAULT_EXECUTION_MINUTE, DEFAULT_LOG_EXTENSION);
     }
 
-    /**
-     * Khởi tạo cấu hình với các tham số tùy chỉnh cơ bản.
-     *
-     * @param logDirectory   Đường dẫn thư mục chứa file log
-     * @param retentionDays  Số ngày lưu trữ tối đa (phải > 0)
-     * @param executionHour  Giờ thực thi hàng ngày (0-23)
-     */
+
+
+
+
+
+
+
     public CleanupConfig(String logDirectory, int retentionDays, int executionHour) {
         this(logDirectory, retentionDays, executionHour, DEFAULT_EXECUTION_MINUTE, DEFAULT_LOG_EXTENSION);
     }
 
-    /**
-     * Khởi tạo cấu hình đầy đủ với tất cả tham số.
-     *
-     * @param logDirectory    Đường dẫn thư mục chứa file log
-     * @param retentionDays   Số ngày lưu trữ tối đa (phải > 0)
-     * @param executionHour   Giờ thực thi hàng ngày (0-23)
-     * @param executionMinute Phút thực thi (0-59)
-     * @param logExtension    Phần mở rộng file log (ví dụ: ".log")
-     * @throws IllegalArgumentException nếu tham số không hợp lệ
-     */
+
+
+
+
+
+
+
+
+
+
     public CleanupConfig(String logDirectory, int retentionDays, int executionHour,
                          int executionMinute, String logExtension) {
-        // ---- Validation ----
+
         if (logDirectory == null || logDirectory.trim().isEmpty()) {
             throw new IllegalArgumentException("[CONFIG ERROR] logDirectory không được để trống.");
         }
@@ -101,7 +101,7 @@ public class CleanupConfig {
         this.logExtension = logExtension.startsWith(".") ? logExtension : "." + logExtension;
     }
 
-    // ========================= Getters =========================
+
 
     public String getLogDirectory() {
         return logDirectory;
@@ -123,7 +123,7 @@ public class CleanupConfig {
         return logExtension;
     }
 
-    // ========================= Utility =========================
+
 
     @Override
     public String toString() {

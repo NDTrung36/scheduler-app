@@ -3,22 +3,22 @@ package com.scheduler;
 import com.scheduler.config.CleanupConfig;
 import com.scheduler.task.LogCleanupTask;
 
-/**
- * Lớp tiện ích để kiểm thử nhanh LogCleanupTask mà không cần chờ Timer.
- * <p>
- * Chạy tác vụ dọn dẹp ngay lập tức với cấu hình truyền vào qua dòng lệnh
- * hoặc cấu hình mặc định.
- * </p>
- *
- * <h3>Cách sử dụng:</h3>
- * <pre>
- * java com.scheduler.QuickTestRunner [logDirectory] [retentionDays]
- * java com.scheduler.QuickTestRunner ./test-logs 7
- * </pre>
- *
- * @author scheduler-app
- * @version 1.0
- */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 public class QuickTestRunner {
 
     public static void main(String[] args) {
