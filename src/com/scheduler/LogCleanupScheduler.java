@@ -10,81 +10,32 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Timer;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 public class LogCleanupScheduler {
 
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private static final long PERIOD_24_HOURS = 24L * 60 * 60 * 1000;
 
-
-
-
-
-
     public static void main(String[] args) {
         printBanner();
-
 
         CleanupConfig config = buildConfig(args);
         if (config == null) {
             return;
         }
 
-
         LogCleanupTask cleanupTask = new LogCleanupTask(config);
 
-
         Date firstExecutionTime = calculateFirstExecutionTime(config.getExecutionHour(), config.getExecutionMinute());
-
 
         Timer timer = new Timer("LogCleanupTimer-Daemon", true);
         registerShutdownHook(timer);
 
-
         timer.scheduleAtFixedRate(cleanupTask, firstExecutionTime, PERIOD_24_HOURS);
-
 
         printScheduleInfo(config, firstExecutionTime);
 
-
         keepAlive();
     }
-
-
-
-
-
-
-
-
 
     private static CleanupConfig buildConfig(String[] args) {
         try {

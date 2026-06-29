@@ -11,25 +11,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.TimerTask;
 import java.util.concurrent.TimeUnit;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 public class LogCleanupTask extends TimerTask {
 
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -38,26 +19,12 @@ public class LogCleanupTask extends TimerTask {
 
     private final CleanupConfig config;
 
-
-
-
-
-
-
     public LogCleanupTask(CleanupConfig config) {
         if (config == null) {
             throw new IllegalArgumentException("[TASK ERROR] CleanupConfig không được null.");
         }
         this.config = config;
     }
-
-
-
-
-
-
-
-
 
     @Override
     public void run() {
@@ -70,9 +37,6 @@ public class LogCleanupTask extends TimerTask {
             e.printStackTrace(System.err);
         }
     }
-
-
-
 
     private void executeCleanup() {
         String timestamp = getCurrentTimestamp();
@@ -140,14 +104,6 @@ public class LogCleanupTask extends TimerTask {
         printFooter(deletedCount, failedCount);
     }
 
-
-
-
-
-
-
-
-
     private boolean validateDirectory(File directory) {
         if (!directory.exists()) {
             System.err.printf("[%s] [ERROR] Thư mục log không tồn tại: %s%n",
@@ -173,15 +129,6 @@ public class LogCleanupTask extends TimerTask {
 
         return true;
     }
-
-
-
-
-
-
-
-
-
 
     private File[] getLogFiles(File directory) {
         FilenameFilter logFilter = (dir, name) ->

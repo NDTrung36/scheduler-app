@@ -2,25 +2,7 @@ package com.scheduler.config;
 
 import java.io.File;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 public class CleanupConfig {
-
-
-
 
     public static final String DEFAULT_LOG_DIRECTORY = "." + File.separator + "logs";
 
@@ -36,18 +18,11 @@ public class CleanupConfig {
 
     public static final String DEFAULT_LOG_EXTENSION = ".log";
 
-
-
     private final String logDirectory;
     private final int retentionDays;
     private final int executionHour;
     private final int executionMinute;
     private final String logExtension;
-
-
-
-
-
 
     public CleanupConfig() {
         this(DEFAULT_LOG_DIRECTORY, DEFAULT_RETENTION_DAYS, DEFAULT_EXECUTION_HOUR,
